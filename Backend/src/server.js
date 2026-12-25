@@ -3,7 +3,7 @@ import cors from "cors";
 import "dotenv/config";
 import { clerkMiddleware } from "@clerk/express";
 
-import connectDB from "./lib/db.js";
+import connectDB from "./lib/db.js"
 
 const app = express();
 
