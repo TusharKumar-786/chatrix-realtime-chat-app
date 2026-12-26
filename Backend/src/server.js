@@ -25,7 +25,7 @@ app.get("/health", (req, res) => {
     res.status(200).json({ ok: true });
 });
 
-// Start Server
+// Start Server through this point
 const startServer = async () => {
     try {
         await connectDB();
@@ -40,4 +40,4 @@ const startServer = async () => {
     }
 };
 
-startServer();
+startServer()
