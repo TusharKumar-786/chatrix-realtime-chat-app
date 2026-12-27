@@ -6,6 +6,7 @@ import path from "path";
 import { clerkMiddleware } from "@clerk/express";
 
 import connectDB from "./lib/db.js"
+import job from "./lib/cron.js";
 
 const app = express();
 
@@ -45,6 +46,9 @@ const startServer = async () => {
         app.listen(PORT, () => {
             console.log(`Server is running on port ${PORT}`);
         });
+        if(process.env.NODE_ENV === "production"){
+            job.start();
+        }
 
     } catch (error) {
         console.error("Server startup failed:", error.message);
