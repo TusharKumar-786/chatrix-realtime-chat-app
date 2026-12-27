@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-      "build": "powershell -NoProfile -Command \"if (Test-Path dist) { Remove-Item dist -Recurse -Force }; Copy-Item src dist -Recurse -Force\"",
+    "build": "rm -rf dist && cp -R src dist",
     "dev": "nodemon src/server.js",
     "start": "node src/server.js"
   },
